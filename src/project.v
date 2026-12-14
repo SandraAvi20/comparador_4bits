@@ -1,6 +1,6 @@
 /*
-- Copyright (c) 2024 Your Name
-- SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 Sandra Avila Baez
+ * SPDX-License-Identifier: Apache-2.0
  */
 
 `default_nettype none
@@ -19,6 +19,10 @@ module tt_um_SandraAvi20_comparador_4bits (
   wire [3:0] a = ui_in[3:0];
   wire [3:0] b = ui_in[7:4];
 
+  // Salidas del comparador sin signo de 4 bits:
+  // gt -> A > B
+  // eq -> A == B
+  // lt -> A < B
   wire gt = (a > b);
   wire eq = (a == b);
   wire lt = (a < b);
