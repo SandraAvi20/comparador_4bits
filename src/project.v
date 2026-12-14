@@ -16,23 +16,43 @@ module tt_um_SandraAvi20_comparador_4bits (
     input  wire       rst_n     // reset_n - low to reset
 );
 
-  wire [3:0] a = ui_in[3:0];
-  wire [3:0] b = ui_in[7:4];
+  wire [3:0] a;
+  wire [3:0] b;
+  wire       gt;
+  wire       eq;
+  wire       lt;
 
-  // Salidas del comparador sin signo de 4 bits:
-  // gt -> A > B
-  // eq -> A == B
-  // lt -> A < B
-  wire gt = (a > b);
-  wire eq = (a == b);
-  wire lt = (a < b);
+  COMPARADOR_4BITS U_COMP (
+      .a  (a),
+      .b  (b),
+      .gt (gt),
+      .eq (eq),
+      .lt (lt)
+  );
 
-  // All output pins must be assigned. If not used, assign to 0.
+  assign a = ui_in[3:0];
+  assign b = ui_in[7:4];
+
+  // uo_out[0] = gt (A > B), uo_out[1] = eq (A == B), uo_out[2] = lt (A < B)
   assign uo_out  = {5'b00000, lt, eq, gt};
-  assign uio_out = 8'b0000_0000;
-  assign uio_oe  = 8'b0000_0000;
+  assign uio_out = 8'b00000000;
+  assign uio_oe  = 8'b00000000;
 
-  // List all unused inputs to prevent warnings
   wire _unused = &{ena, clk, rst_n, uio_in, 1'b0};
+
+endmodule
+
+
+module COMPARADOR_4BITS (
+    input  wire [3:0] a,
+    input  wire [3:0] b,
+    output wire       gt,
+    output wire       eq,
+    output wire       lt
+);
+
+  assign gt = (a > b);
+  assign eq = (a == b);
+  assign lt = (a < b);
 
 endmodule
