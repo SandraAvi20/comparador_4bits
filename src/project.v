@@ -5,7 +5,7 @@
 
 `default_nettype none
 
-module tt_um_example (
+module tt_um_SandraAvi20_comparador_4bits (
     input  wire [7:0] ui_in,    // Dedicated inputs: ui_in[3:0] = A, ui_in[7:4] = B
     output wire [7:0] uo_out,   // Dedicated outputs: [0]=A>B, [1]=A==B, [2]=A<B
     input  wire [7:0] uio_in,   // IOs: Input path
